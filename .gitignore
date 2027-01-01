@@ -24,3 +24,8 @@ local.properties
 *.part
 .DS_Store
 Thumbs.db
+
+# Local planning notes
+/AGENTS.md
+/DESIGN.md
+/ROADMAP.md
