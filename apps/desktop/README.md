@@ -1,6 +1,6 @@
 # Windows workspace
 
-This Tauri shell supports local file selection and a tray menu. Pairing and delivery are still pending.
+This Tauri shell supports local file selection and a tray menu. Open Nearby devices to advertise and browse for local peers. Closing the panel or hiding the window stops discovery. See the [device checklist](../../shared/protocol/discovery.md). Pairing and delivery are still pending.
 
 ## Build
 
@@ -9,7 +9,7 @@ Use Windows 11 with Node.js 24, Rust stable (MSVC), Visual Studio C++ Build Tool
 ```powershell
 npm ci
 npm run build
-cargo check --locked --manifest-path src-tauri/Cargo.toml
+cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri dev
 ```
 
