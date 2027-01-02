@@ -2,11 +2,18 @@
 
 **Just fling it.**
 
-Fling is a local sharing app in development for Android and Windows. Choose a file, paste a link or share text, then flick it toward any edge of the screen. The preview enters from the corresponding edge on the receiving device.
+Fling is a local sharing app in development for Android and Windows. The goal is to send a file, link or text by flicking it toward any edge of the screen.
 
 ## Project status
 
-This repository contains the initial project configuration. There are no runnable clients or installation packages yet.
+Both clients build from source on `develop`. You can select and clear local files. On Windows, closing the window keeps Fling running in the system tray. Pairing, gestures and transfers are still in development. No installation packages have been released.
+
+| Client | Build and test instructions | Automated checks |
+| --- | --- | --- |
+| Android | [Android setup](apps/android/README.md) | Selection unit tests and debug APK assembly |
+| Windows | [Windows setup](apps/desktop/README.md) | TypeScript, Vite, Rust formatting and a Tauri debug build |
+
+The client guides include manual checks for the Android document picker, screen rotation and Windows tray controls. A successful build alone does not verify these interactions.
 
 ## Planned experience
 
@@ -27,3 +34,4 @@ Transfers will use an authenticated, encrypted local connection. Fling will requ
 | Shared contracts | Versioned message schemas and interoperability tests |
 
 Target `develop` with focused pull requests. Reserve `main` for releases. Include verification steps and identify any checks that still require physical devices.
+
