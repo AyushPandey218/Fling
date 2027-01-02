@@ -6,12 +6,12 @@ Fling is a local sharing app in development for Android and Windows. The goal is
 
 ## Project status
 
-Both clients build from source on `develop`. You can select and clear local files. On Windows, closing the window keeps Fling running in the system tray. Pairing, gestures and transfers are still in development. No installation packages have been released.
+Both clients build from source on `develop`. You can select and clear local files. Open **Nearby devices** on two devices to look for other Fling clients or check a manually entered address. See [discovery limits and device tests](shared/protocol/discovery.md). On Windows, closing the window keeps Fling running in the system tray. Pairing, gestures and transfers are still in development. No installation packages have been released.
 
 | Client | Build and test instructions | Automated checks |
 | --- | --- | --- |
-| Android | [Android setup](apps/android/README.md) | Selection unit tests and debug APK assembly |
-| Windows | [Windows setup](apps/desktop/README.md) | TypeScript, Vite, Rust formatting and a Tauri debug build |
+| Android | [Android setup](apps/android/README.md) | Selection and discovery unit tests and debug APK assembly |
+| Windows | [Windows setup](apps/desktop/README.md) | TypeScript, Vite, Rust formatting, discovery tests and a Tauri debug build |
 
 The client guides include manual checks for the Android document picker, screen rotation and Windows tray controls. A successful build alone does not verify these interactions.
 
