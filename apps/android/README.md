@@ -14,4 +14,4 @@ Use ./gradlew on macOS or Linux. The first build needs network access to Gradle 
 
 ## Smoke test
 
-Run the app on Android 8 or newer. Pick one document, then cancel a replacement and check that the original remains. Select multiple files, rotate the device and verify the count persists. Clear the selection. Check that no transfer is reported.
+Run the app on Android 8 or newer. Pick a test document and verify that its filename and the Fling heading appear in light text on the dark workspace. Cancel a replacement and check that the original remains readable. Select multiple files, rotate the device and verify the count persists. Clear the selection. Check that no transfer is reported.
