@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod nearby;
+
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
@@ -16,6 +18,12 @@ fn restore(app: &AppHandle) {
 
 fn main() {
     tauri::Builder::default()
+        .manage(nearby::State::default())
+        .invoke_handler(tauri::generate_handler![
+            nearby::nearby_list,
+            nearby::nearby_stop,
+            nearby::nearby_check
+        ])
         .setup(|app| {
             let open = MenuItem::with_id(app, "open", "Open Fling", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit Fling", true, None::<&str>)?;
@@ -51,6 +59,7 @@ fn main() {
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 if window.hide().is_ok() {
+                    nearby::nearby_stop(window.state());
                     api.prevent_close();
                 }
             }
