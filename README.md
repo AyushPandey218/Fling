@@ -34,4 +34,3 @@ Transfers will use an authenticated, encrypted local connection. Fling will requ
 | Shared contracts | Versioned message schemas and interoperability tests |
 
 Target `develop` with focused pull requests. Reserve `main` for releases. Include verification steps and identify any checks that still require physical devices.
-
