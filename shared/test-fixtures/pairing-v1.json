@@ -1,0 +1,26 @@
+{
+  "messages": {
+    "start": { "v": 1, "type": "request", "session": "00000000000000000000000000000001", "method": "qr", "platform": "android", "name": "River" },
+    "reply": { "v": 1, "type": "accept", "session": "00000000000000000000000000000001", "platform": "windows", "name": "Studio" },
+    "yes": { "v": 1, "type": "confirm", "session": "00000000000000000000000000000001" },
+    "stop": { "v": 1, "type": "cancel", "session": "00000000000000000000000000000001", "reason": "mismatch" }
+  },
+  "invalid": [
+    { "v": 2, "type": "confirm", "session": "00000000000000000000000000000001" },
+    { "v": 1, "type": "confirm", "session": "short" },
+    { "v": 1, "type": "confirm", "session": "00000000000000000000000000000001", "code": "example" },
+    { "v": 1, "type": "cancel", "session": "00000000000000000000000000000001" },
+    { "v": 1, "type": "accept", "session": "00000000000000000000000000000001", "platform": "android", "name": " " }
+  ],
+  "traces": [
+    { "steps": ["A:start", "B:reply", "A:yes", "B:yes"], "result": "confirmed" },
+    { "steps": ["A:start", "B:reply", "B:yes", "A:yes"], "result": "confirmed" },
+    { "steps": ["A:start", "B:reply", "A:yes"], "result": "waiting" },
+    { "steps": ["A:start", "B:stop"], "result": "cancelled" },
+    { "steps": ["A:start", "B:reply", "A:yes", "B:stop"], "result": "cancelled" },
+    { "steps": ["A:start", "A:reply"], "result": "rejected" },
+    { "steps": ["A:start", "B:yes"], "result": "rejected" },
+    { "steps": ["A:start", "B:reply", "B:yes", "B:yes"], "result": "rejected" },
+    { "steps": ["A:start", "B:stop", "A:yes"], "result": "rejected" }
+  ]
+}

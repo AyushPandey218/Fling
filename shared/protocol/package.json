@@ -1,0 +1,10 @@
+{
+  "name": "fling-pairing-contract",
+  "private": true,
+  "scripts": {
+    "test": "node --test pairing.test.cjs"
+  },
+  "devDependencies": {
+    "ajv": "8.21.0"
+  }
+}

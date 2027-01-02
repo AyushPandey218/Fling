@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fling v1 pairing control message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "type", "session"],
+  "properties": {
+    "v": { "const": 1 },
+    "type": { "enum": ["request", "accept", "confirm", "cancel"] },
+    "session": { "type": "string", "pattern": "^[0-9a-f]{32}$", "maxLength": 32 },
+    "platform": { "enum": ["android", "windows"] },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001f\\u007f-\\u009f\\u2028-\\u202e\\u2066-\\u2069]+$"
+    },
+    "method": { "enum": ["nearby", "manual", "qr"] },
+    "reason": { "enum": ["declined", "mismatch", "expired", "cancelled"] }
+  },
+  "oneOf": [
+    {
+      "properties": { "type": { "const": "request" } },
+      "required": ["platform", "name", "method"],
+      "maxProperties": 6
+    },
+    {
+      "properties": { "type": { "const": "accept" } },
+      "required": ["platform", "name"],
+      "maxProperties": 5
+    },
+    {
+      "properties": { "type": { "const": "confirm" } },
+      "maxProperties": 3
+    },
+    {
+      "properties": { "type": { "const": "cancel" } },
+      "required": ["reason"],
+      "maxProperties": 4
+    }
+  ]
+}
