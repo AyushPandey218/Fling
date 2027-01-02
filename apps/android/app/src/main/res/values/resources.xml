@@ -1,0 +1,14 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0E10</item>
+        <item name="android:colorAccent">#55E6BF</item>
+    </style>
+    <string name="app_name">Fling</string>
+    <string name="unpaired">Not paired</string>
+    <string name="choose">Choose files</string>
+    <string name="change">Change files</string>
+    <string name="clear">Clear selection</string>
+    <string name="loading">Reading selection…</string>
+    <string name="unavailable">Couldn’t read this selection. Try another file.</string>
+    <string name="pending">Pairing and sending are coming in a later build.</string>
+</resources>
