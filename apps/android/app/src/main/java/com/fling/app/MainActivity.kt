@@ -11,7 +11,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -42,7 +41,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Mint, background = Carbon)) {
-                Workspace(this@MainActivity)
+                Surface(
+                    color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
+                ) {
+                    Workspace(this@MainActivity)
+                }
             }
         }
     }
@@ -103,7 +107,7 @@ private fun Workspace(activity: ComponentActivity, model: WorkspaceModel = viewM
     val selected = model.selection.names.isNotEmpty()
     val choose = { picker.launch(arrayOf("*/*")) }
 
-    Box(Modifier.fillMaxSize().background(Carbon).safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         Canvas(Modifier.fillMaxSize()) {
             val step = 22.dp.toPx()
             for (x in 0..(size.width / step).toInt()) {
