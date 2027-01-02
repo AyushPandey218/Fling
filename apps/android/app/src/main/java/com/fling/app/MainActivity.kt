@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Mint, background = Carbon)) {
-                Workspace()
+                Workspace(this@MainActivity)
             }
         }
     }
@@ -93,7 +93,9 @@ class WorkspaceModel : ViewModel() {
 }
 
 @Composable
-private fun Workspace(model: WorkspaceModel = viewModel()) {
+private fun Workspace(activity: ComponentActivity, model: WorkspaceModel = viewModel()) {
+    var nearby by remember { mutableStateOf(false) }
+    if (nearby) Nearby(activity) { nearby = false }
     val resolver = LocalContext.current.contentResolver
     val picker = rememberLauncherForActivityResult(OpenMultipleDocuments()) {
         model.choose(resolver, it)
@@ -117,7 +119,7 @@ private fun Workspace(model: WorkspaceModel = viewModel()) {
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.weight(1f))
-                Text(stringResource(R.string.unpaired), color = Color.LightGray)
+                TextButton(onClick = { nearby = true }) { Text("Nearby devices") }
             }
             Spacer(Modifier.weight(1f))
             TextButton(onClick = choose, shape = CircleShape,
