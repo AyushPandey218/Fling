@@ -10,7 +10,7 @@ Install JDK 17 or 21 and Android SDK Platform 36. Set JAVA_HOME and ANDROID_HOME
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-Use ./gradlew on macOS or Linux. The first build needs network access to Gradle and the Maven repositories. The app itself requests no network permission at this stage.
+Use ./gradlew on macOS or Linux. The first build needs network access to Gradle and the Maven repositories. The app requests INTERNET for local discovery. Opening Nearby devices starts Android NSD and a UDP responder. Closing the dialog or backgrounding the activity stops them. See the [device checklist](../../shared/protocol/discovery.md).
 
 ## Smoke test
 
