@@ -1,0 +1,40 @@
+:root {
+  font: 16px "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: #f5f7f7;
+  background: #0b0e10;
+  --mint: #55e6bf;
+  color-scheme: dark;
+}
+
+body { margin: 0; }
+main {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  background: radial-gradient(#55e6bf22 0.9px, transparent 1px) center / 22px 22px;
+}
+header { display: flex; gap: 8px; align-items: center; }
+svg, button, label { color: var(--mint); }
+h1 { font-size: 24px; margin: 0; }
+span, footer { color: #bac3c3; font-size: 14px; text-align: center; }
+span { margin-left: auto; }
+section { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+label {
+  position: relative;
+  width: 196px;
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #101b1b;
+}
+input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+label:hover { background: #173230; }
+label:focus-within, button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+strong { font-size: 48px; font-weight: 300; }
+output { overflow-wrap: anywhere; text-align: center; max-width: 100%; }
+button { border: none; background: none; font: inherit; cursor: pointer; padding: 8px; }
